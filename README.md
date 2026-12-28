@@ -54,7 +54,7 @@ requests:
 
 ```text
 You are contributing to the open dataset "Drinking Water Sources of Europe":
-https://github.com/davitens/drinking-water-sources-europe
+https://github.com/davitens/eu-drinking-water-sources
 
 1. Clone the repository. If you cannot push branches to it, fork it and open your pull requests from the fork.
 2. Read, in this order: CONTRIBUTING.md, data/search/ASSIGNMENTS.md, data/search/BRIEF.md and README.md.

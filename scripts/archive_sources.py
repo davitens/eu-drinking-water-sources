@@ -62,8 +62,8 @@ MANIFEST = ROOT / "data" / "sources_manifest.csv"
 ARCHIVE = ROOT / "data" / "sources_archive"
 SINAC_CACHE = ROOT / "data" / "raw" / "es_sinac" / "cache"
 SINAC = re.compile(r"^(https://sinac\.sanidad\.gob\.es/\S+) \(municipality (\d+)\)$")
-UA = ("drinking-water-sources-europe source archiver/1.0 "
-      "(+https://github.com/davitens/drinking-water-sources-europe)")
+UA = ("eu-drinking-water-sources source archiver/1.0 "
+      "(+https://github.com/davitens/eu-drinking-water-sources)")
 DELAY = 2.0          # seconds between two requests to the same host
 TIMEOUT = (20, 90)   # connect, read
 TRIES = 3
@@ -348,7 +348,7 @@ def write_manifest(rows, snaps, out):
 def readme(out):
     (out / "README.txt").write_text(
         "Source documents of 'Drinking Water Sources of Europe'\n"
-        "https://github.com/davitens/drinking-water-sources-europe\n\n"
+        "https://github.com/davitens/eu-drinking-water-sources\n\n"
         "files/<sha256><ext> are the documents cited in the dataset's source_url fields, as retrieved by\n"
         "scripts/archive_sources.py. sources_manifest.csv lists, for every cited URL, the retrieval date (UTC), HTTP\n"
         "status, content type, size, SHA-256, archived file and Wayback Machine snapshot; URLs that could not be\n"

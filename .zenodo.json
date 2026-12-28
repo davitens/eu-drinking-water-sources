@@ -10,6 +10,6 @@
   "license": "cc-by-4.0",
   "keywords": ["drinking water", "groundwater", "surface water", "water supply", "Europe", "municipalities"],
   "related_identifiers": [
-    {"identifier": "https://github.com/davitens/drinking-water-sources-europe", "relation": "isSupplementTo", "resource_type": "software"}
+    {"identifier": "https://github.com/davitens/eu-drinking-water-sources", "relation": "isSupplementTo", "resource_type": "software"}
   ]
 }
