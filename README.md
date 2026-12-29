@@ -7,7 +7,7 @@
 A living, open map of where Europe's drinking water comes from (groundwater, bank filtration, surface water or
 desalinated seawater) for every municipality or supply zone, with the official source behind every value.
 
-<!-- area-done -->**Europe done: 89% of the surface** has a sourced value (95% of the population); the rest shows a labelled average or no data yet. Updated automatically after every merged region.<!-- /area-done -->
+<!-- area-done -->**Europe done: 88% of the surface** has a sourced value (95% of the population); the rest shows a labelled average or no data yet. Updated automatically after every merged region.<!-- /area-done -->
 
 ![Map](output/map_europe_lau.png)
 
@@ -81,8 +81,9 @@ Check first that nobody has an open pull request for it (titles start with `[PT]
   it was taken from; register, statistics and average rows also give the shares or intake counts. For values from a
   search or a utility's statement the released `evidence` is empty: the statement itself is in the working search
   tables under `data/search/`, which are not part of the released dataset (`data/LICENSE`).
-- **Originals first, averages only where labelled.** Every row has a `value_type`: `original` when it is a measurement
-  for the municipality or zone, or `average` when a national or regional figure is applied to it. Averages fill only the
+- **Unit-specific values first, averages only where labelled.** Every row of the released table has a `value_type`:
+  `unit-specific` when the value describes the municipality or zone itself, or `average` when a national or regional
+  figure is applied to it (the working tables under `data/` write `original` for `unit-specific`). Averages fill only the
   municipalities with no original value, and each average row says in its `averaging` column how it was made. Averages
   are never spread into a municipality that has its own value.
 - **No buffers and no gap filling.** Nothing is interpolated, and no area is extended by distance. Where neither an
@@ -113,7 +114,6 @@ Iceland, the Azores, Madeira, the Canary Islands and the part of Cyprus east of 
 | Poland | [GUS Bank Danych Lokalnych, subject P3928](https://bdl.stat.gov.pl/bdl/dane/podgrup/temat/9/220/3928) | Gmina | Abstraction for the public network by intakes in the gmina, 2023 | 2,348 gminas |
 | England and Wales | [Environment Agency water resource zones](https://ckan.publishing.service.gov.uk/dataset/water-resource-zones168) + each company's WRMP24 | Water resource zone | Supply: sources of the zone from the company's plan | 60 of 112 zones |
 | Netherlands | [RIVM Drinkwaterbronnen 2026](https://data.rivm.nl/geo/alo/wfs) | Supply area | Supply: areas by kind of source | Whole country |
-| Denmark | [Schullehner 2022 supply areas](https://doi.org/10.22008/FK2/I5R1SS) (CC BY 4.0) + GEUS Jupiter waterworks | Supply area | Supply: water type of the waterworks linked to each area | 1,978 areas |
 | Norway | [SSB KOSTRA table 11786](https://www.ssb.no/statbank/table/11786/) | Municipality | Supply: residents by main source of their waterworks | 361 municipalities |
 | Switzerland | [trinkwasser.ch (SVGW)](https://trinkwasser.ch/karte) | Municipality | Supply: shares of spring, ground and lake water published by each supplier | 514 municipalities |
 | Other countries | City or utility statements, one by one (`scripts/build_cities.py`) | Municipality | Supply: utility statement | 64 cities in 20 countries |
@@ -132,6 +132,7 @@ nothing about a single municipality.
 | Italy, 20 regions (`scripts/build_it_average.py`) | Groundwater, Surface water, Desalinated seawater or Mixed, per region | Region's split of 2020 drinking-water abstraction by kind of source (majority rule) | [ISTAT Censimento acque 2020, table 3](https://www.istat.it/tavole-di-dati/censimento-delle-acque-per-uso-civile-anno-2020/) | 2020 |
 | Flanders (Belgium) | Surface water | 52.6% surface, 47.4% groundwater | [Flemish Environment Agency, via Belga](https://www.belganewsagency.eu/drinking-water-consumption-in-flanders-reaches-20-year-low) | 2023 |
 | Wallonia (Belgium) | Groundwater | About 75% of water taken and distributed is groundwater | [Walloon government portal](https://wallonie.be/fr/demarches/sinformer-sur-le-controle-des-eaux-potables) | undated |
+| Denmark | Groundwater | Danish drinking-water supply is based on groundwater (no percentage; Eurostat 2024: 98% for public supply). The per-waterworks source is in GEUS Jupiter, whose terms do not allow passing it on | [Schullehner 2022, GEUS Bulletin 49, 8319](https://doi.org/10.34194/geusb.v49.8319) (CC BY 4.0) | 2022 |
 | Austria | Groundwater | About 55% groundwater, 45% springs | [BMLUK](https://www.bmluk.gv.at/themen/wasser/wasser-oesterreich/zahlen/grundwasser.html) | undated |
 | Hungary | Groundwater | About 95% (an OECD figure of 40% conflicts) | [European Commission](https://environment.ec.europa.eu/topics/water/water-wise-eu/hungary_en) | undated |
 | Slovakia | Groundwater | 83% groundwater, 17% surface water | [SHMU indicator](https://enviroportal.sk/indicator/detail?id=5713) | 2022 |
@@ -182,7 +183,7 @@ All tables use GISCO LAU 2021 municipality codes (`country` + `lau_id`, joined a
 | `data/places_it_average_communes.csv` | Italy by region, `value_type = average` |
 | `data/places_national_average_communes.csv` | National or regional averages for the countries in the table above, `value_type = average` |
 | `data/places_communes.csv.gz` | The value the map uses for every typed LAU unit, keyed by `GISCO_ID`, after the order of precedence below: the same fields plus, where known, the water body (`water_body`, `intake`, `water_body_lat`, `water_body_lon`). No geometry (see [Boundaries](#boundaries)); rewritten by `scripts/build_map.py` |
-| `data/places_*_zones.gpkg` | Supply-zone polygons (GB, DK, NL) with the same fields, and the source and licence of the polygons (`boundary_source`, `boundary_licence`) |
+| `data/places_*_zones.gpkg` | Supply-zone polygons (GB, NL) with the same fields, and the source and licence of the polygons (`boundary_source`, `boundary_licence`) |
 | `data/places_{ba,gb}_search_zones.gpkg`, `data/places_{me,xk}_search_zones.csv` | Municipalities of the searches in countries without LAU units (Bosnia and Herzegovina, Scotland and Northern Ireland, Montenegro, Kosovo); the Montenegrin and Kosovar ones without geometry, keyed by the geoBoundaries ID (`lau_id`) |
 | `data/coverage.csv` | Municipalities and population with an original value, and with an average, per country |
 | `data/water_bodies.csv` | For surface-water, bank-filtration and mixed values: the river, lake or reservoir (`water_body`) or intake place (`intake`) named in that value's own evidence, keyed by municipality and source table; applied only when the map uses that table's value. Search files can carry the same in their own `water_body` columns, which take precedence |
@@ -224,7 +225,6 @@ python scripts/build_de_cities.py
 python scripts/build_pl.py
 python scripts/build_gb.py
 python scripts/build_nl.py
-python scripts/build_dk.py
 python scripts/build_no.py
 python scripts/build_ch.py
 python scripts/build_cities.py
@@ -242,7 +242,6 @@ Shared inputs, also not in the repository:
 | `data/inputs/ne_admin1_europe.gpkg` (in the repository, European countries only) | [Natural Earth 1:10m admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), used for the land mask and borders |
 | `data/inputs/ghs_pop_2020_europe.tif` (in the repository, cut to the map extent, float32) | [JRC GHS-POP R2023A, 2020, 30 arc-seconds](https://human-settlement.emergency.copernicus.eu/download.php?ds=pop) |
 | `data/inputs/ghs_pop_2020_{iceland,azores,madeira,canaries,cyprus_east}.tif` (in the repository, float32 rounded to 0.1 person) | The same product, `GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif`, read from the JRC's own copy on AWS Open Data (`s3://jrc-ghsl/ghs-pop/r2023a/4326/30asec/2020/`, [registry](https://registry.opendata.aws/ghs-pop/)) and cut to the extents in `OUTER_REGIONS` of `scripts/build_map.py`: the parts of the scope outside the map extent, counted in the statistics but not drawn |
-| `data/external/points_dk_jupiter.parquet` | Active waterworks with GW/SW water type from the [GEUS Jupiter](https://www.geus.dk/produkter-ydelser-og-faciliteter/data-og-kort/national-boringsdatabase-jupiter) WFS |
 | `data/raw/de_regionalstatistik/32211-01-02-4_2022.txt` | Transcribed from the Regionaldatenbank page above; the table download needs an account |
 | `data/raw/it_istat/Istat_Tavole_Censimento_acque_2020-21122022.xlsx` | [ISTAT Censimento delle acque per uso civile 2020](https://www.istat.it/tavole-di-dati/censimento-delle-acque-per-uso-civile-anno-2020/) |
 

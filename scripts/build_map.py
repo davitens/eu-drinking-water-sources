@@ -105,6 +105,9 @@ def write_table(keep):
     """The dataset's municipality table: the value the map uses for each LAU unit, without the GISCO polygon, name or
     population (scripts/attach_boundaries.py adds those from GISCO)."""
     out = keep.assign(country=keep["CNTR_CODE"].replace({"EL": "GR"}), lau_id=keep["GISCO_ID"].str[3:])
+    # the released name of the value type, as in the paper: "unit-specific" (a value for the unit itself) or "average";
+    # the working tables keep "original"
+    out = out.assign(value_type=out["value_type"].replace({"original": "unit-specific"}))
     out = out[["GISCO_ID", "country", "lau_id", "name", "category", "evidence", "value_type", "averaging", "year",
                "basis", "source_url", "water_body", "intake", "water_body_lat", "water_body_lon"]]
     # gzip with a fixed timestamp, so that a rebuild with the same values writes the same file
@@ -167,7 +170,7 @@ def paint(box, lay):
         zcat = burn(list(z.geometry), shape, tr, [codes[c] for c in z["category"]])
         cat = np.where(cat == 0, zcat, cat)
     # Eurostat on the country outline where the land has no value yet: countries without LAU units (GB outside the
-    # England zones, BA, ME) and the gaps between zones (DK, NL)
+    # England zones, BA, ME) and the gaps between zones (NL)
     out_c = clip(lay["out_c"])
     ecat = burn(list(out_c.geometry), shape, tr, [codes[lay["eu"].loc[k, "category"]] for k in out_c.index])
     efill = (cat == 0) & (ecat > 0) & (land == 1)

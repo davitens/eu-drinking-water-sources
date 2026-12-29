@@ -25,6 +25,25 @@ Sources and third-party material:
   under their sources' own terms and are not part of the released dataset. Whole
   source documents are not kept in the repository; data/sources_manifest.csv lists
   them with their address, retrieval date and SHA-256 fingerprint.
+- Registers and statistics read in bulk, with the attribution their terms ask for
+  (keep it when you reuse these values):
+  - France: SISE-Eaux, Ministère de la Santé, data.gouv.fr (Licence Ouverte 2.0).
+  - Spain: SINAC, Ministerio de Sanidad (reuse for commercial and non-commercial
+    purposes with the source cited, legal notice of www.sanidad.gob.es); values as
+    retrieved in December 2026.
+  - Germany: © Statistische Ämter des Bundes und der Länder, Regionaldatenbank
+    Deutschland, table 32211-01-02-4 (Datenlizenz Deutschland – Namensnennung –
+    Version 2.0, https://www.govdata.de/dl-de/by-2-0).
+  - Poland: Source: Statistics Poland (GUS), Bank Danych Lokalnych (reuse with the
+    source given).
+  - Norway: Statistisk sentralbyrå (SSB), StatBank table 11786 (CC BY 4.0).
+  - Netherlands: RIVM, Drinkwaterbronnen (Public Domain Mark 1.0).
+  - England and Wales: Environment Agency, Water Resource Zones (Open Government
+    Licence v3.0).
+  - Switzerland: the category of each municipality is read from the supply-area
+    pages of trinkwasser.ch (SVGW), which reserve all rights in their content. Only
+    the category (a fact) and the link are released, with the source named; no text
+    or figure of the pages is reproduced.
 - Inputs in data/inputs/: the population grids ghs_pop_2020_*.tif are cut from
   JRC GHS-POP R2023A (Schiavina et al., 2023, European Commission, Joint Research
   Centre), CC BY 4.0, © European Union; ne_admin1_europe.gpkg is cut from Natural
@@ -46,8 +65,6 @@ Sources and third-party material:
   with attribution or without conditions; each layer names its source in the
   boundary_source and boundary_licence fields. Keep these statements when you
   reuse the polygons:
-  - places_dk_zones.gpkg: Schullehner (2022), Danish Water Supply Areas,
-    https://doi.org/10.22008/FK2/I5R1SS (CC BY 4.0).
   - places_nl_zones.gpkg: RIVM Atlas Leefomgeving, Bron van het drinkwater
     (Public Domain Mark 1.0).
   - places_gb_zones.gpkg: Environment Agency, Water Resource Zones (Open
@@ -59,3 +76,14 @@ Sources and third-party material:
     OS data © Crown copyright and database right 2025.
   - places_ba_search_zones.gpkg: geoBoundaries gbOpen BIH ADM3, from Wikimedia
     Commons (public domain).
+
+The README map (output/map_europe_lau.png) shows the municipal boundaries of
+Eurostat GISCO (© EuroGeographics for the administrative boundaries). The boundaries
+in it remain under the GISCO terms, which allow non-commercial use only; the CC BY
+4.0 licence covers the authors' content of the map (the values and their colouring),
+not the boundaries.
+
+The archive of each release (GitHub and Zenodo) leaves out the working search
+records under data/search/, which hold the quoted passages described above; only
+their reuse.csv term records are included. The records are kept in the GitHub
+repository.

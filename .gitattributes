@@ -1,0 +1,10 @@
+# Release archives (GitHub and Zenodo) leave out the working search records, which quote their sources
+# (see data/LICENSE); the reuse.csv term records stay in.
+data/search/**/*.csv export-ignore
+data/search/**/*.tsv export-ignore
+data/search/**/*.json export-ignore
+data/search/**/*.geojson export-ignore
+data/search/**/*.txt export-ignore
+data/search/**/*.md export-ignore
+data/search/**/*.py export-ignore
+data/search/**/reuse.csv -export-ignore

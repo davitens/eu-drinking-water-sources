@@ -12,7 +12,7 @@ water (no FGW), so it gets no share; Liechtenstein reports nothing.
 
 build_map.py paints these only on land that has no other value (no table row, no zone): LAU units of countries
 without zone layers, and the Natural Earth country outline for countries without LAU units (GB, BA, ME) or with zone
-layers (DK, NL). Drawn paler, like the other averages, and named in the footnote.
+layers (NL). Drawn paler, like the other averages, and named in the footnote.
 
 Output: data/eurostat_national_average.csv (one row per country; value_type average)
 """

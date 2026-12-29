@@ -25,6 +25,13 @@ FLANDERS = {"11", "12", "13", "23", "24", "31", "32", "33", "34", "35", "36", "3
 
 # country, scope (None = whole country, or "Flanders", "Wallonia"), category, evidence, year, basis, source_url, what
 ENTRIES = [
+    # Denmark: the per-waterworks water type is in GEUS Jupiter, whose terms forbid passing it on; the open statement
+    # below is used instead, so Denmark is a labelled average (Eurostat 2024 gives 98% groundwater for public supply)
+    ("DK", None, "Groundwater",
+     "National statement, no percentage: Danish drinking-water supply is based on groundwater, from about 2600 public "
+     "waterworks (Schullehner 2022, GEUS Bulletin, CC BY 4.0)",
+     2022, "Schullehner (2022), Danish water supply areas and their links to water production facilities, GEUS Bulletin 49, 8319",
+     "https://doi.org/10.34194/geusb.v49.8319", "public drinking-water supply"),
     ("AT", None, "Groundwater",
      "National average: groundwater about 55%, springs about 45% (springs count as groundwater), surface water under 1%",
      None, "BMLUK Wasser in Österreich, Zahlen: Grundwasser", "https://www.bmluk.gv.at/themen/wasser/wasser-oesterreich/zahlen/grundwasser.html",
