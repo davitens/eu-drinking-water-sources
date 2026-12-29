@@ -41,9 +41,19 @@ Sources and third-party material:
   - England and Wales: Environment Agency, Water Resource Zones (Open Government
     Licence v3.0).
   - Switzerland: the category of each municipality is read from the supply-area
-    pages of trinkwasser.ch (SVGW), which reserve all rights in their content. Only
-    the category (a fact) and the link are released, with the source named; no text
-    or figure of the pages is reproduced.
+    pages of trinkwasser.ch (SVGW), which reserve all rights in their content. The
+    category, the published shares of spring, ground and lake water (facts) and the
+    link are released, with the source named; no text of the pages is reproduced.
+  - Finland: Finnish Environment Institute (SYKE), water-supply register VEETI (CC BY
+    4.0).
+  - Ireland: Environmental Protection Agency, SAFER-Data, Drinking Water Monitoring
+    Results and Water Supply Details for Ireland (free use in scientific applications
+    with the source cited).
+  - Italy: ISTAT, Censimento delle acque per uso civile 2020 (ISTAT terms: reuse
+    with the source cited).
+  - Denmark: national statement from Schullehner (2022), GEUS Bulletin 49, 8319
+    (CC BY 4.0). The per-waterworks source in GEUS Jupiter is not used: its terms do
+    not allow passing the data on.
 - Inputs in data/inputs/: the population grids ghs_pop_2020_*.tif are cut from
   JRC GHS-POP R2023A (Schiavina et al., 2023, European Commission, Joint Research
   Centre), CC BY 4.0, © European Union; ne_admin1_europe.gpkg is cut from Natural
