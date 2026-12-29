@@ -3,7 +3,7 @@
     python scripts/archive_sources.py                      # download what is not archived yet, then Wayback snapshots
     python scripts/archive_sources.py --retry-failed       # also try again the URLs that failed last time
     python scripts/archive_sources.py --no-wayback         # documents only
-    python scripts/archive_sources.py --pack               # zip the archive for the Zenodo deposit
+    python scripts/archive_sources.py --pack               # zip the archive (kept by the authors, not published)
 
 Sources are the `source_url` fields of the search tables (data/municipality_source_search.csv and
 data/search/<CC>[_<region>].csv, rows with status "found") and of the register, statistics and average tables
@@ -383,7 +383,7 @@ def main():
     ap.add_argument("--wayback-workers", type=int, default=2)
     ap.add_argument("--wayback-delay", type=float, default=8.0, help="seconds between Save Page Now requests")
     ap.add_argument("--wayback-max-age", type=int, default=365, help="days an existing capture counts as recent")
-    ap.add_argument("--pack", action="store_true", help="only zip the archive folder for the Zenodo deposit")
+    ap.add_argument("--pack", action="store_true", help="only zip the archive folder (kept by the authors, not published)")
     args = ap.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)

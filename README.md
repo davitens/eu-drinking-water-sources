@@ -254,7 +254,7 @@ Every document cited in a `source_url` field is archived with its SHA-256 finger
 ```bash
 python scripts/archive_sources.py                 # fetch what is not archived yet, request Wayback snapshots
 python scripts/archive_sources.py --retry-failed  # try the failed URLs again
-python scripts/archive_sources.py --pack          # zip data/sources_archive/ for the Zenodo deposit
+python scripts/archive_sources.py --pack          # zip data/sources_archive/ (kept by the authors, not published)
 ```
 
 The script reads the search tables (rows with status `found`) and the register, statistics and average tables, and
@@ -280,10 +280,10 @@ stopped. Anonymous Save Page Now takes about half a minute per page, so the snap
 | `wayback_url`, `wayback_note` | Wayback Machine snapshot, or why there is none |
 | `cited_in` | The data files that cite the URL |
 
-URLs that could not be retrieved stay in the manifest with their status. The documents themselves (`data/sources_archive/`,
-not in the repository: they are large and belong to their publishers) are published as a separate Zenodo deposit,
-*Drinking Water Sources of Europe: archived source documents* (DOI added here once deposited), with the zip made by
-`--pack`; check a file with `sha256sum`. They keep their publishers' terms; the dataset's CC BY 4.0 licence does not cover them.
+URLs that could not be retrieved stay in the manifest with their status. The documents themselves (`data/sources_archive/`)
+are not published, here or on Zenodo: they belong to their publishers, and many publishers' terms do not allow copies to
+be passed on. The authors keep the archive; the manifest's SHA-256 shows whether a document found later (for example
+through its Wayback snapshot) is the one that was read.
 
 ## Adding a country, a city or an average
 
