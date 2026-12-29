@@ -7,7 +7,7 @@
 A living, open map of where Europe's drinking water comes from (groundwater, bank filtration, surface water or
 desalinated seawater) for every municipality or supply zone, with the official source behind every value.
 
-<!-- area-done -->**Europe done: 88% of the surface** has a sourced value (95% of the population); the rest shows a labelled average or no data yet. Updated automatically after every merged region.<!-- /area-done -->
+<!-- area-done -->**Europe done: 89% of the surface** has a sourced value (95% of the population); the rest shows a labelled average or no data yet. Updated automatically after every merged region.<!-- /area-done -->
 
 ![Map](output/map_europe_lau.png)
 
