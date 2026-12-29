@@ -2,3 +2,7 @@ source_name,terms_url,reuse,licence,quote,checked,notes
 "Administration de la gestion de l'eau, Syndicats d'eau potable (Provenance de l'eau potable par commune)",https://data.public.lu/en/datasets/syndicats-deau-potable/,allowed,CC0,"license: cc-zero",2026-12-21,data.public.lu dataset API licence field
 "Ville de Luxembourg, Service des eaux, rapport d'activités 2024",,not checked,,,2026-12-21,
 "Syndicat des Eaux du Sud (SES), De la source au robinet",https://www.ses-eaux.lu/online/www/navMain/12/43/FRE/index.html,not stated,,,2026-12-22,"site footer ""© Syndicat des Eaux du Sud Koerich""; no terms page"
+"Distribution d'Eau des Ardennes (DEA), Rapport annuel 2024",https://dea.lu/mentions-legales/,not stated,,© 2026 DEA (site footer),2026-12-29,legal notice gives only address and director; no reuse terms in the report
+"SIDERE, Les ressources d'eau du SIDERE",https://sidere.lu/aspects-legaux/,not stated,,Copyright © 2024,2026-12-29,disclaimer and GDPR text only; no reuse terms
+"Commune de Mondorf-les-Bains, Brochure d'informations sur notre réservoir d'eau (SESE)",,not checked,,,2026-12-29,municipal brochure
+"Commune de Walferdange, PAG 2050, Kap. 8 Wasserwirtschaft (2026)",,not checked,,,2026-12-29,municipal planning document (CO3 s.à r.l. for the commune)

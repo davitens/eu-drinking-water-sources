@@ -77,3 +77,8 @@ National context (not used in any row): government water works supplied 112.6 MC
 |---|---|---|
 | not allowed | 24 | WDD Desalination Plants page (gov.cy footer "© Republic of Cyprus, 2026", no reuse terms) |
 | not allowed | 15 | Cyprus Mail (terms: content "for your personal use and information only", no commercial use) |
+
+## Third check (2026-12-29): no change
+
+- **Limassol:** re-read the EOA president's statement (Filenews, 9 Mar 2026). He says the city is supplied "mainly from the two dams of Kourris and Germasogeia" and that Episkopi "covers less than half" of summer needs. His list of 80,000 m3/day for summer 2026 is all desalination and boreholes. It still conflicts with the WDD page and depends on the year (Kouris at about 10% in 2025-2026), so Limassol stays open.
+- **Rural communities:** no list of which communities use their own boreholes or springs was found. Searched the WDD's National Water Strategy presentation (Cyprus Forum 2026), river basin management plan material and Greek-language queries.

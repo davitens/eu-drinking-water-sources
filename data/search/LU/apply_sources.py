@@ -10,7 +10,12 @@ An "autonomous" commune (no syndicate, own resources, no outside supply) gets it
 springs and wells" (infocrise.public.lu), so it is Groundwater. Luxembourg City: its own 2024 shares. Every other commune
 buys from a syndicate that mixes its own groundwater with SEBES water from the Lac de la Haute-Sure (surface). The
 Syndicat des Eaux du Sud (SES) states that about a third of its water is SEBES water and the rest comes from its springs
-and boreholes, so its communes are Groundwater. The other syndicates publish no share: needs check.
+and boreholes, so its communes are Groundwater. Communes with no resources of their own (SOUR_PROP 0) take the
+mix of their syndicate (follow-up 2026-12-29): DEA 62% SEBES in 2024 (annual report), SIDERE 77.47% SEBES (its
+resources chart), SEC water bought from SEBES (Walferdange's development plan), all Surface water; SESE from its own
+boreholes in the Muschelkalk (Mondorf-les-Bains brochure), Groundwater. SEBES water is treated water of the Lac de la
+Haute-Sûre, topped up from boreholes only when demand exceeds the plant (infocrise.public.lu). Communes with resources
+of their own in those syndicates publish no share: needs check.
 Run from the repository root: python data/search/LU/apply_sources.py
 """
 import io
@@ -36,6 +41,40 @@ SES_Q = ('SES: "Notre eau potable provient en grande partie de la nappe du \"Gr�
          'sources et avec l\'eau provenant de trois forages sur le Rebierg."')
 AUTO = ('infocrise.public.lu: "autonomous municipalities providing their supply of drinking water exclusively from '
         'their own springs and wells"')
+DEA_URL = "https://dea.lu/wp-content/uploads/2026/04/2024-Rapport-DEA-LD.pdf"
+DEA_NAME = "Distribution d'Eau des Ardennes (DEA), Rapport annuel 2024"
+DEA_Q = ('DEA, rapport 2024, "Provenance d\'eau de la DEA 2024": "62 % de l\'eau potable provient du SEBES tandis que '
+         '38 % de l\'eau provient de la production propre de la DEA."')
+SIDERE_URL = "https://sidere.lu/portrait/ressources/"
+SIDERE_NAME = "SIDERE, Les ressources d'eau du SIDERE"
+SIDERE_Q = ('SIDERE, "Les ressources d\'eau du SIDERE" (chart): SEBES 77,47%, VGW Konz 9,09%, FC Waldbredimus 7,11%, '
+            'FC Doudboesch 6,32% ["FC Waldbredimus et FC Doutboesch = sources appartenant au SIDERE"].')
+SESE_URL = "https://www.mondorf-les-bains.lu/wp-content/uploads/2022/11/Waassertuerm-Broschur.pdf"
+SESE_NAME = "Commune de Mondorf-les-Bains, Brochure d'informations sur notre réservoir d'eau (SESE)"
+SESE_Q = ('Mondorf-les-Bains brochure: "Le syndicat dispose de ressources en eau provenant de ses propres forages de '
+          'puits. Les deux communes sont ainsi approvisionnees par le reseau de distribution" … "L\'eau potable est '
+          'principalement extraite de l\'aquifere du Muschelkalk dans la vallee de la Moselle".')
+SEC_URL = "https://walfer.lu/wp-content/uploads/2026/04/2050_EP_V1_RDG2017_Kap.08_Wasserwirtschaft.pdf"
+SEC_NAME = "Commune de Walferdange, PAG 2050, Kap. 8 Wasserwirtschaft (2026)"
+SEC_Q = ('Walferdange, PAG Kap. 8: "Die Trinkwasserversorgung in der Gemeinde Walferdange wird durch das „Syndicat des '
+         'Eaux du Centre" (SEC) sichergestellt, das wiederum Trinkwasser vom „Syndicat des Eaux du Barrage '
+         'd\'Esch-sur-Sûre" (SEBES) bezieht und an die Verbraucher verteilt. Neben Walferdange sind auch die Gemeinden '
+         'Bissen, Contern, Helperknapp, Hesperange, Kopstal, … Mitglied des Trinkwasserzweckverbands SEC."')
+SEBES_NOTE = ("SEBES water is treated water of the Lac de la Haute-Sûre (surface), topped up from boreholes only when "
+              "demand exceeds the treatment plant (infocrise.public.lu).")
+# syndicate -> (category, confidence, source name, url, quote, year, note) for communes without own resources
+SYND_MIX = {
+    "DEA": ("Surface water", "low", DEA_NAME, DEA_URL, DEA_Q, "2024",
+            "Syndicate-level share, not per commune. Low: 55% SEBES in 2023 (DEA report 2023) and \"près de la moitié\" "
+            "on the DEA's presentation page, so the surface-water majority is recent and narrow. " + SEBES_NOTE),
+    "SIDERE": ("Surface water", "medium", SIDERE_NAME, SIDERE_URL, SIDERE_Q, "2021",
+               "Syndicate-level share (chart undated, page of 2021), not per commune. " + SEBES_NOTE),
+    "SESE": ("Groundwater", "medium", SESE_NAME, SESE_URL, SESE_Q, "2022",
+             "The SESE supplies Mondorf-les-Bains and Schengen from four boreholes; Perl (D) interconnection for "
+             "incidents only."),
+    "SEBES/SEC": ("Surface water", "low", SEC_NAME, SEC_URL, SEC_Q, "2026",
+                  "SEC distributes SEBES water; no share of any SEC resource of its own published. " + SEBES_NOTE),
+}
 COLS = ["country", "lau_id", "municipality", "population", "current_category", "current_value_type", "found_category",
         "confidence", "evidence", "source_name", "source_url", "year", "status", "notes", "water_body",
         "water_body_lat", "water_body_lon"]
@@ -99,6 +138,15 @@ for i, r in out.iterrows():
                "also supplies some non-member localities). ")
             + ("The commune also has its own springs or wells (SOUR_PROP 1). " if r.own == "1" else "")
             + f"Group from {DATA}")
+    elif r.own == "0" and r.synd in SYND_MIX:
+        cat, conf, name, url, q, year, note = SYND_MIX[r.synd]
+        if r.lau_id == "0310":  # Walferdange: the statement is its own
+            conf = "medium"
+        out.loc[i, ["found_category", "confidence", "status", "source_name", "source_url", "year"]] = \
+            [cat, conf, "found", name, url, year]
+        out.loc[i, "evidence"] = f"{q} {attrs} [no resources of its own: all water from the syndicate]."
+        out.loc[i, "notes"] = (note + (" The commune also takes water from outside the syndicate (APPROV_EXT 1)."
+                                       if r.ext == "1" else "") + f" Group from {DATA}")
     else:
         who = SYND.get(r.synd, "")
         kind = ("own resources plus outside supply, no syndicate" if r.synd == "none" else
