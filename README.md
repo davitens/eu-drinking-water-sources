@@ -81,9 +81,9 @@ Check first that nobody has an open pull request for it (titles start with `[PT]
   it was taken from; register, statistics and average rows also give the shares or intake counts. For values from a
   search or a utility's statement the released `evidence` is empty: the statement itself is in the working search
   tables under `data/search/`, which are not part of the released dataset (`data/LICENSE`).
-- **Unit-specific values first, averages only where labelled.** Every row of the released table has a `value_type`:
-  `unit-specific` when the value describes the municipality or zone itself, or `average` when a national or regional
-  figure is applied to it (the working tables under `data/` write `original` for `unit-specific`). Averages fill only the
+- **Local values first, averages only where labelled.** Every row of the released table has a `value_type`:
+  `local` when the value was found for the municipality or zone itself, or `average` when a national or regional
+  figure is applied to it (the working tables under `data/` write `original` for `local`). Averages fill only the
   municipalities with no original value, and each average row says in its `averaging` column how it was made. Averages
   are never spread into a municipality that has its own value.
 - **No buffers and no gap filling.** Nothing is interpolated, and no area is extended by distance. Where neither an
