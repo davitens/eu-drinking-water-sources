@@ -11,9 +11,10 @@ The statistics also count OUTER_REGIONS, the parts of the dataset scope outside 
 Madeira, the Canary Islands and eastern Cyprus), each on its own 1 km grid; the map itself does not draw them.
 
 Outputs: output/map_europe_lau.png, data/places_communes.csv.gz (every typed LAU unit with source and URL, keyed by
-GISCO_ID, without geometry), data/coverage.csv. The LAU polygons are used here only to draw the map and count the
-statistics: the GISCO terms do not allow passing them on, so the polygons are joined to the table on the user's side
-by scripts/attach_boundaries.py.
+GISCO_ID, without geometry), data/coverage.csv. The LAU polygons are used here only to count the statistics and to
+carry the values across: the GISCO terms allow neither passing them on nor commercial reuse, so the polygons are joined
+to the table on the user's side by scripts/attach_boundaries.py, and the map is drawn on open boundary layers
+(scripts/build_open_units.py), each open unit taking the value of the 1 km cells it covers (to_open_units).
 """
 import re
 from pathlib import Path
@@ -37,6 +38,7 @@ LAU_URL = "https://gisco-services.ec.europa.eu/distribution/v2/lau/shp/LAU_RG_01
 # for the European countries, and GHS-POP 2020 30ss cut to BOX (and to each of OUTER_REGIONS), float32 rounded to
 # 0.1 person
 NE = ROOT / "data" / "inputs" / "ne_admin1_europe.gpkg"
+OPEN_UNITS = ROOT / "data" / "raw" / "open_units" / "open_units.gpkg"
 POP = ROOT / "data" / "inputs" / "ghs_pop_2020_europe.tif"
 BOX = (-12, 34, 33, 72)            # lon0, lat0, lon1, lat1
 RES = 1 / 120                      # 30 arc-seconds, ~1 km
@@ -198,6 +200,44 @@ def paint(box, lay):
             "cell_area": np.cos(np.radians(np.linspace(top, box[1] + RES / 2, shape[0])))[:, None] * np.ones(shape)}
 
 
+def open_units():
+    """The open boundary layers the maps are drawn on (build_open_units.py), built on first use."""
+    if not OPEN_UNITS.exists():
+        import build_open_units
+        build_open_units.main()
+    u = gpd.read_file(OPEN_UNITS)
+    u["uid"] = np.arange(1, len(u) + 1)
+    return u
+
+
+def to_open_units(units, box, arrays, keep, ne):
+    """Move layers painted from the LAU polygons onto the open units, for drawing. arrays maps names to arrays on the
+    RES grid over box (uint8 or bool); each open unit takes the most frequent combination of values among its cells.
+    keep marks cells drawn as they are (the open zone layers). Units mostly over the sea (under half of their cells on
+    Natural Earth land: coastal-water units) are left out. Returns the arrays to draw, with "land", and the units with
+    their values (NaN for units off the grid)."""
+    shape, tr = grid(box)
+    uid = features.rasterize(zip(units.geometry, units["uid"]), out_shape=shape, transform=tr, fill=0, dtype="int32")
+    sel = uid > 0
+    on_land = pd.Series((burn(list(ne.geometry), shape, tr) == 1)[sel]).groupby(uid[sel]).mean()
+    sea = on_land.index[on_land < 0.5].to_numpy()
+    uid = np.where(np.isin(uid, sea), 0, uid)
+    sel = uid > 0
+    names = list(arrays)
+    key = sum(arrays[n].astype("int64") << (8 * i) for i, n in enumerate(names))
+    cnt = pd.DataFrame({"u": uid[sel], "k": key[sel]}).value_counts().reset_index()
+    mode = cnt.sort_values("count", ascending=False).drop_duplicates("u").set_index("u")["k"]
+    lut = np.zeros(len(units) + 1, "int64")
+    lut[mode.index] = mode.to_numpy()
+    out, units = {}, units[~units["uid"].isin(sea)].copy()
+    for i, n in enumerate(names):
+        v = (lut >> (8 * i)) & 255
+        out[n] = np.where(keep, arrays[n], v[uid]).astype(arrays[n].dtype)
+        units[n] = units["uid"].map(pd.Series(v[mode.index], index=mode.index))
+    out["land"] = sel | keep
+    return out, units
+
+
 def fetch_lau():
     if not LAU.exists():
         import io, urllib.request, zipfile
@@ -301,11 +341,16 @@ def main():
     cov.index.name = "CNTR_CODE"
     cov.to_csv(ROOT / "data" / "coverage.csv")
 
+    # drawn on the open units, not on the LAU polygons; the zone layers are drawn as they are, except Kosovo's (from a
+    # share-alike geoBoundaries layer), which is drawn on the OpenStreetMap units instead
+    z = zones[zones["category"].notna() & (zones["country"] != "XK")] if len(zones) else zones
+    keep_zone = burn(list(z.geometry), shape, grid()[1]) == 1
+    draw, _ = to_open_units(open_units(), BOX, {"cat": cat, "averaged": averaged}, keep_zone, ne)
     img = np.full(shape + (3,), 255, np.uint8)
-    img[land == 1] = NO_DATA
+    img[draw["land"]] = NO_DATA
     for name, code in codes.items():
-        img[cat == code] = COLOR[name]
-    img[averaged] = (img[averaged] * 0.5 + 127).astype(np.uint8)
+        img[draw["cat"] == code] = COLOR[name]
+    img[draw["averaged"]] = (img[draw["averaged"]] * 0.5 + 127).astype(np.uint8)
 
     # the README figure: the two headline numbers stacked in the Atlantic, top left of the map, the categories as the
     # only legend
@@ -329,10 +374,12 @@ def main():
                          label="Paler: average, not measured"))
     ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False, fontsize=15,
               handlelength=1.4, handleheight=1.1, columnspacing=1.5)
-    # the GISCO terms ask for this notice wherever the boundaries are shown
-    ax.text(0.5, -0.155, "Administrative boundaries: \u00a9 EuroGeographics (Eurostat GISCO LAU 2021); "
-            "country outlines: Natural Earth", transform=ax.transAxes, ha="center", va="top", fontsize=9,
-            color="#555555")
+    # the open layers' attribution (ODbL and CC BY ask for it wherever the boundaries are shown); the full list is in
+    # data/LICENSE
+    ax.text(0.5, -0.155, "Boundaries: geoBoundaries, BKG, Statistik Austria, ONS, Environment Agency, RIVM, "
+            "\u00a9 OpenStreetMap contributors (ODbL) and national agencies (see data/LICENSE); "
+            "country outlines: Natural Earth", transform=ax.transAxes, ha="center", va="top", fontsize=8,
+            color="#555555", wrap=True)
     out = ROOT / "output" / "map_europe_lau.png"
     fig.savefig(out, dpi=300, bbox_inches="tight")
     print(cov.loc[cov["with_source"] > 0].to_string())

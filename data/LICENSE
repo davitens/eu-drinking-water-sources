@@ -87,11 +87,25 @@ Sources and third-party material:
   - places_ba_search_zones.gpkg: geoBoundaries gbOpen BIH ADM3, from Wikimedia
     Commons (public domain).
 
-The README map (output/map_europe_lau.png) shows the municipal boundaries of
-Eurostat GISCO (© EuroGeographics for the administrative boundaries). The boundaries
-in it remain under the GISCO terms, which allow non-commercial use only; the CC BY
-4.0 licence covers the authors' content of the map (the values and their colouring),
-not the boundaries.
+The maps (the README map output/map_europe_lau.png and Figs. 2 and 4 of the
+paper) are not drawn on the GISCO boundaries, whose terms do not allow commercial
+reuse. They are drawn on open boundary layers (scripts/build_open_units.py), each
+unit taking the value of the 1 km cells it covers; the GISCO polygons only carry
+the values across. Sources and attribution of those layers:
+  - geoBoundaries (Runfola et al., 2020, PLoS ONE 15, e0231866), gbOpen, at the
+    level and with the licence given per country in SOURCES of
+    scripts/build_open_units.py: public domain, CC0, CC BY 3.0/4.0, the Open
+    Government Licence v3.0 (Office for National Statistics, Great Britain), the
+    Licence Ouverte (France), swisstopo open data, or ODbL 1.0 where the layer comes
+    from OpenStreetMap;
+  - Germany: BKG VG250, © GeoBasis-DE / BKG (2026), dl-de/by-2-0;
+  - Austria: Statistik Austria, Gemeinden 2025, CC BY 4.0;
+  - Croatia, Cyprus, Kosovo, North Macedonia and Poland: OpenStreetMap, read
+    through the Overpass API, © OpenStreetMap contributors, ODbL 1.0;
+  - the zone layers listed above, as stated there;
+  - country outlines: Natural Earth (public domain).
+The maps are produced works under the ODbL; the database they draw on is
+OpenStreetMap, available under the ODbL at https://www.openstreetmap.org/copyright.
 
 The archive of each release (GitHub and Zenodo) leaves out the working search
 records under data/search/, which hold the quoted passages described above; only

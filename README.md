@@ -230,6 +230,7 @@ python scripts/build_ch.py
 python scripts/build_cities.py
 python scripts/build_it_average.py
 python scripts/build_national_average.py
+python scripts/build_open_units.py         # open boundary layers the maps are drawn on (run by build_map.py when missing)
 python scripts/build_map.py
 python scripts/attach_boundaries.py          # optional: the tables joined to their boundaries, for local use
 ```
@@ -239,6 +240,7 @@ Shared inputs, also not in the repository:
 | Path | Source |
 |---|---|
 | `data/raw/gisco_lau/LAU_RG_01M_2021_4326.shp` (downloaded by `scripts/build_map.py` and `scripts/attach_boundaries.py` when missing, not redistributed) | [Eurostat GISCO, Local Administrative Units 2021](https://ec.europa.eu/eurostat/web/gisco/geodata/statistical-units/local-administrative-units) |
+| `data/raw/open_units/` (downloaded by `scripts/build_open_units.py`, not redistributed) | The open boundary layers the maps are drawn on, since the GISCO terms do not allow commercial reuse: [geoBoundaries](https://www.geoboundaries.org/) gbOpen per country, [BKG VG250](https://gdz.bkg.bund.de/index.php/default/verwaltungsgebiete-1-250-000-stand-01-01-vg250-01-01.html) for Germany, [Statistik Austria](https://data.statistik.gv.at/web/meta.jsp?dataset=OGDEXT_GEM_1) for Austria and [OpenStreetMap](https://www.openstreetmap.org/copyright) (Overpass API) for Croatia, Cyprus, Kosovo, North Macedonia and Poland; credits in [data/LICENSE](data/LICENSE) |
 | `data/inputs/ne_admin1_europe.gpkg` (in the repository, European countries only) | [Natural Earth 1:10m admin 1](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), used for the land mask and borders |
 | `data/inputs/ghs_pop_2020_europe.tif` (in the repository, cut to the map extent, float32) | [JRC GHS-POP R2023A, 2020, 30 arc-seconds](https://human-settlement.emergency.copernicus.eu/download.php?ds=pop) |
 | `data/inputs/ghs_pop_2020_{iceland,azores,madeira,canaries,cyprus_east}.tif` (in the repository, float32 rounded to 0.1 person) | The same product, `GHS_POP_E2020_GLOBE_R2023A_4326_30ss_V1_0.tif`, read from the JRC's own copy on AWS Open Data (`s3://jrc-ghsl/ghs-pop/r2023a/4326/30asec/2020/`, [registry](https://registry.opendata.aws/ghs-pop/)) and cut to the extents in `OUTER_REGIONS` of `scripts/build_map.py`: the parts of the scope outside the map extent, counted in the statistics but not drawn |

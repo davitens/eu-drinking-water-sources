@@ -17,6 +17,7 @@ on:
       - "data/water_bodies.csv"
       - "data/inputs/**"
       - "scripts/build_map.py"
+      - "scripts/build_open_units.py"
       - "scripts/build_search.py"
       - ".github/workflows/rebuild-map.yml"
   workflow_dispatch:
