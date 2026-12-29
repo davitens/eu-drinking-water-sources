@@ -23,7 +23,8 @@ country one. davitens started the project and has left it; nothing is reserved f
 | AT | Partly done; the rest is open. Unfinished Tirol work on branch `wip/at-rest14` |
 | ES | Unfinished ninth pass (Badajoz, EIEL) on branch `wip/es9`. SINAC read for all 52 provinces on 2026-12-10 (region-wide pass, hatched on the map): 4,921 municipalities typed; 3,064 left with networks of several kinds or no intake rows |
 | RS | Partly done; the rest is open |
-| FR, DE, PL, NO, NL, DK, FI | Official per-municipality or per-zone datasets already in the map; no search needed |
+| FR, DE, PL, NO, NL, FI | Official per-municipality or per-zone datasets already in the map; no search needed |
+| DK | Searched (country file `DK.csv`, 2026-12-29): 86 of 99 units typed from municipal and utility statements; 13 left without a source (`DK_README.md`). The official per-waterworks data (GEUS Jupiter) cannot be used: its terms forbid passing on the data |
 
 ## To fix first, with the category rules of 2026-12-10
 
